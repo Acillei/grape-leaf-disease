@@ -5,3 +5,7 @@ scikit-learn>=1.4,<2
 pandas>=2.0,<3
 pyarrow>=14,<20
 huggingface_hub>=0.23,<1
+scipy>=1.11,<2
+numpy>=1.24,<3
+scikit-image>=0.22,<1
+tensorflow>=2.15,<3

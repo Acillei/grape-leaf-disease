@@ -8,6 +8,8 @@ Source: <https://huggingface.co/datasets/mohanty/PlantVillage>
 
 The exact revision used must be recorded in `results/manifest_validation.json` when the source export is supplied. `main` is not accepted as a reproducibility substitute for a commit SHA.
 
+The Colab notebook resolves the requested revision through the Hugging Face Hub API, records the resulting commit SHA in `results/source_provenance.json`, and passes that SHA to `load_dataset`.
+
 ## Labels retained
 
 `Black rot`, `Esca`, `Leaf blight`, and `Healthy`. All other labels are excluded.

@@ -1,1 +1,1 @@
-path,label,leaf_id,leaf_id_fallback,sha256,phash64,group_id
+path,image_id,label,leaf_id,leaf_id_fallback,sha256,phash64,image_width,image_height,image_corrupt,group_id
