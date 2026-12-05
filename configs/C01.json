@@ -1,0 +1,1 @@
+{"protocol":"1.1","C01":{"svm_C":1,"lr":0.001,"epochs":15,"batch_size":32,"patience":5}}

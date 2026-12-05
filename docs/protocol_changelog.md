@@ -1,13 +1,8 @@
 # Protocol changelog
 
-## v1.0 — TASK-04 / protocol freeze
-
-- Source fixed to Hugging Face `mohanty/PlantVillage`, configuration `color`.
-- License recorded as CC BY-SA 3.0; exact dataset revision is mandatory.
-- Holdout fixed to the first fold of 5-fold StratifiedGroupKFold, shuffle=True, random_state=42.
-- Development CV fixed to 5 folds with seeds 42, 123, and 2026.
-- XAI subset fixed to 160 Test images, 40 per class, seed 2026, without replacement.
-- No data augmentation.
-- Grouping fixed to valid leaf IDs, exact SHA-256, and same-label pHash-64 Hamming ≤4; Hamming 5–6 requires contact-sheet review.
-- Cross-label conflicts are reported, never silently merged.
-- No tuning and no 84-run experiment are part of TASK-04.
+## v1.1 — 2026-12-05, approved before training
+- TASK-04 data, revision, manifests and group split unchanged.
+- M1–M3: two configurations each (SVM C=1,10; CNN LR=0.001,0.0005), 15 epochs maximum, patience 5. 69 main fits plus 18 M0 fits; pilot separate.
+- H1 M2 > M1 Macro-F1; practical delta 0.02. M3 descriptive; group bootstrap 2000 and paired group permutation 5000, seed 2026.
+- XAI: pilot 12 validation images, final 20 from locked 160, KernelSHAP 256 samples and 30 training background images, Grad-CAM. No calibration or quantitative occlusion; background analysis exploratory only.
+- No Test access during pilot or tuning. Time estimate from pilot plus 30% reserve. Preserve errors and negative results.
