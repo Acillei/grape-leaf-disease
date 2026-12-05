@@ -1,0 +1,4 @@
+{
+  "decision": "NO_GO",
+  "reason": "No local Hugging Face color export and no verified dataset revision are present; no split or model run is authorized yet."
+}

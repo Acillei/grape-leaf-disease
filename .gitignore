@@ -1,0 +1,57 @@
+# Python/cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# Local data and generated image assets
+data/
+datasets/
+raw/
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.tif
+*.tiff
+*.webp
+
+# Colab/runtime checkpoints and model weights
+checkpoints/
+weights/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.h5
+*.onnx
+
+# Credentials and local configuration
+.env
+.env.*
+*.pem
+*.key
+*token*
+*credential*
+*credentials*
+gcloud-*.json
+
+# Large/generated archives and logs
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.log
+cache/
+.cache/
+
+# Keep empty output schemas under version control
+!manifests/*.csv
+!manifests/checksums.sha256
+!results/*.csv
+!results/*.json
+.vscode/
+.vscode/

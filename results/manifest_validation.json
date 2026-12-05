@@ -1,0 +1,5 @@
+{
+  "status": "NOT_RUN",
+  "splits_created": false,
+  "reason": "source CSV and dataset snapshot are not present in the workspace"
+}
