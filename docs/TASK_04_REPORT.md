@@ -10,7 +10,7 @@ This delivery implements the frozen data-preparation contract and its output sch
 - Added all required manifest/result paths with stable headers and explicit not-run status.
 - Added before/after filtering class counts to `results/class_distribution.csv`.
 - Added image integrity metadata (`image_id`, dimensions, corruption flag), 15-fold leakage checks, paginated contact sheets, manifest checksums, and review-decision input.
-- Added `TASK_04_Data_Preparation_v2.ipynb` as the current Colab runner with Hub-API revision locking, safe clone target handling, review upload, and ZIP recovery; the original notebook remains for history.
+- Added `01_Data_Preparation.ipynb` as the current Colab runner with Hub-API revision locking, safe clone target handling, review upload, and ZIP recovery; the original notebook remains for history.
 - Recorded source, configuration, license, grouping, leakage-control and split decisions in `docs/data_card.md` and `docs/protocol_changelog.md`.
 
 ## Not completed / blocked

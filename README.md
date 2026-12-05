@@ -57,7 +57,7 @@ Smoke test không phải kết quả chính thức. Pilot chính thức (nếu �
 
 - [requirements.txt](./requirements.txt) chứa dependency cho Colab.
 - [.gitignore](./.gitignore) loại trừ dữ liệu ảnh, cache, môi trường ảo, token/credential, log, archive và model weights; không xóa file thực tế.
-- [TASK_04_Data_Preparation_v2.ipynb](./TASK_04_Data_Preparation_v2.ipynb) là notebook Colab hiện hành: chỉ clone/cập nhật GitHub, khóa revision SHA qua Hugging Face Hub API, cài thư viện, tải dataset, chạy TASK-04 và tạo ZIP tải về `/content`. Notebook không kết nối hoặc ghi Google Drive. [TASK_04_Data_Preparation.ipynb](./TASK_04_Data_Preparation.ipynb) được giữ lại để đối chiếu lịch sử.
+- [01_Data_Preparation.ipynb](./01_Data_Preparation.ipynb) là notebook Colab hiện hành: chỉ clone/cập nhật GitHub, khóa revision SHA qua Hugging Face Hub API, cài thư viện, tải dataset, chạy TASK-04 và tạo ZIP tải về `/content`. Notebook không kết nối hoặc ghi Google Drive. [TASK_04_Data_Preparation.ipynb](./TASK_04_Data_Preparation.ipynb) được giữ lại để đối chiếu lịch sử.
 - Notebook dùng URL chính thức `https://github.com/Acillei/grape-leaf-disease.git`, không tạo `REPO_DIR` trước khi clone, và có hàm recovery ZIP. Nếu cần duyệt contact sheet, tạo CSV `path_a,path_b,decision` với quyết định `merge`, `separate` hoặc `conflict_resolved`, rồi chạy lại pipeline với `--review-csv`.
 - Mỗi giai đoạn quan trọng đều tạo ZIP checkpoint. Người dùng tự tải ZIP về máy tính và tự nộp lên Google Drive nếu cần.
 
