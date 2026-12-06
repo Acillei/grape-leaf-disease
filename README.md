@@ -164,3 +164,36 @@ Các tài nguyên trên Google Drive có thể yêu cầu quyền truy cập.
 2. Padol & Yadav (2016). SVM classifier based grape leaf disease detection. https://doi.org/10.1109/CASP.2016.7746160
 3. Lundberg & Lee (2017). A Unified Approach to Interpreting Model Predictions.
 4. Selvaraju et al. (2017). Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based Localization. https://doi.org/10.1109/ICCV.2017.74
+
+
+## 11. Hồ sơ sản phẩm nghiên cứu
+
+| Thành phần | Nội dung |
+|---|---|
+| 01_TieuLuan | Tiểu luận nghiên cứu |
+| 02_BaoCao | Slide báo cáo PPTX và PDF |
+| 03_SanPhamNghienCuu | Mã nguồn, Data Card, Model Card, kết quả thực nghiệm và demo |
+
+### Liên kết sản phẩm
+
+- [Hồ sơ nộp bài](https://drive.google.com/drive/folders/1cF75PQVfpxEKyjoFMxNRjSsleo2JjEFT)
+- [Kho mã nguồn GitHub](https://github.com/Acillei/grape-leaf-disease)
+- [Kết quả Benchmark](https://drive.google.com/drive/folders/18NBXgfj0ej3zDfGslBPutY5PzVsFE2m6)
+- [Kết quả XAI](https://drive.google.com/drive/folders/1jDCCPj61t9-Nk1XE03QJ-nG5UwSbMb2w)
+- [Model Card](https://drive.google.com/drive/folders/1OViQaa_9GbIQGwsekX3UInWig5FItL2f)
+- [Notebook demo và dữ liệu](https://drive.google.com/drive/folders/1aIasXGrJiRCGpIGS5qVg2zo3NCiJOClh)
+- [Video demo](https://drive.google.com/file/d/1Qiku4dD5k6qIltawwu6vvsvZNbflqn5_/view)
+
+
+## 12. Hướng dẫn chạy Notebook Demo
+
+1. Tải `03_demo.ipynb` và `DA10_Demo_Data.zip`
+   từ thư mục Demo.
+2. Mở notebook bằng Google Colab.
+3. Upload `DA10_Demo_Data.zip` vào môi trường
+   Colab, giữ nguyên tên file.
+4. Chọn Runtime → Run all.
+
+Notebook demo sử dụng kết quả thực nghiệm đã lưu
+để kiểm tra và trực quan hóa dữ liệu, không yêu cầu
+huấn luyện lại mô hình hoặc sử dụng GPU.
