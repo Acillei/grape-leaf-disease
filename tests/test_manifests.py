@@ -7,7 +7,7 @@ from PIL import Image
 
 import sys
 sys.path.insert(0, str(Path(__file__).parents[1] / "scripts"))
-import task04_manifest as task04
+import build_manifests as task04
 
 
 class Task04ManifestUnitTests(unittest.TestCase):

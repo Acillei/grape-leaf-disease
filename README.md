@@ -91,8 +91,8 @@ Kết quả XAI mang tính diễn giải mô tả, không chứng minh quan hệ
 - `results/` – Kết quả và báo cáo kiểm tra dữ liệu.
 - `artifacts/` – Sản phẩm trung gian.
 - `tests/` – Kiểm thử mã nguồn.
-- `01_Data_Preparation.ipynb` – Notebook chuẩn bị dữ liệu.
-- `02_Experiments_and_XAI.ipynb` – Notebook Benchmark và XAI.
+- `01_data_preparation.ipynb` – Notebook chuẩn bị dữ liệu.
+- `02_experiments_and_xai.ipynb` – Notebook Benchmark và XAI.
 - `requirements.txt` – Danh sách thư viện.
 
 Repository đã được đồng bộ mã nguồn, manifest và các artifact công khai cần thiết cho tái lập nghiên cứu.
@@ -105,7 +105,7 @@ Cài đặt môi trường:
 python -m pip install -r requirements.txt
 ```
 
-Chuẩn bị dữ liệu và QC qua notebook [01_Data_Preparation.ipynb](./01_Data_Preparation.ipynb). Notebook khóa revision dataset và ghi output tại `results/data_preparation_reproduced/`, không ghi đè manifest chính thức.
+Chuẩn bị dữ liệu và QC qua notebook [01_data_preparation.ipynb](./01_data_preparation.ipynb). Notebook khóa revision dataset và ghi output tại `results/data_preparation_reproduced/`, không ghi đè manifest chính thức.
 
 Pilot một fold:
 
