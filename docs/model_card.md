@@ -1,7 +1,7 @@
 # MODEL CARD: HỆ MÔ HÌNH ĐỐI CHỨNG NHẬN DIỆN BỆNH LÁ NHO (M0 – M3)
 
 ## 1. Thông tin chung & Mục đích thiết kế
-- **Tên hệ mô hình:** Bộ 4 mô hình đối chứng thực nghiệm nhận diện 4 lớp bệnh lá nho (`Black rot`, `Esca`, `Leaf blight`, `Healthy`).
+- **Tên hệ mô hình:** Bộ 4 mô hình đối chứng thực nghiệm phân loại ảnh lá nho thuộc 4 lớp (`Black rot`, `Esca`, `Healthy`, `Leaf blight`).
 - **Phạm vi nghiên cứu:** Xây dựng theo Giao thức **Protocol v1.1** (Dự án 10 – PPNCKH trong Khoa học Tự nhiên) nhằm so sánh công bằng giữa học máy truyền thống sử dụng đặc trưng thủ công và mạng nơ-ron tích chập (CNN) trên cùng quy trình chia tập chống rò rỉ.
 - **Mục đích sử dụng phù hợp:** Nghiên cứu học thuật, đánh giá phương pháp luận và sàng lọc hỗ trợ ban đầu trên ảnh lá nho tách nền chuẩn hóa (`128 × 128` RGB).
 - **Chống chỉ định:** Không sử dụng để chẩn đoán bệnh học tự động ngoài vườn nho thực địa hoặc thay thế khuyến nghị sử dụng thuốc bảo vệ thực vật của chuyên gia nông học.
@@ -25,9 +25,12 @@
 | **M2** | 91,75% | 92,48% | 92,26% `[88,85–95,11]` | 66 / 812 | 33,94 | 2,61 | 1,12 |
 | **M3** | **98,44%** | **98,74%** | **98,81%** `[98,07–99,48]` | **12 / 812** | 32,20 | 7,41 | 9,24 |
 
-*Ghi chú môi trường:* Độ trễ đo ở `batch=1` (warm-up 20 ảnh) trên Google Colab GPU Tesla T4; thời gian của `M1` bao gồm toàn bộ bước trích xuất 122 đặc trưng trên CPU, scaler và dự đoán.
+*Ghi chú môi trường:* Thời gian refit được tính trung bình trên ba seed (42, 123, 2026). Độ trễ và dung lượng mô hình được báo cáo tại seed 42. Độ trễ được đo với batch size = 1, warm-up 20 ảnh, trong môi trường Google Colab sử dụng GPU NVIDIA Tesla T4.
+
+Đối với M1, độ trễ bao gồm trích xuất 122 đặc trưng trên CPU, chuẩn hóa và dự đoán. Thời gian refit của M1 chưa bao gồm chi phí tạo bộ nhớ đệm đặc trưng. M0 không sử dụng thông tin ảnh đầu vào nên độ trễ của M0 chỉ mang tính tham chiếu.
 
 ## 4. Phân tích lỗi, Khả năng diễn giải & Giới hạn
-- **Điểm nghẽn phân loại:** Cặp bệnh **Esca** và **Black rot** chiếm tỷ lệ nhầm lẫn cao nhất ở cả 3 mô hình (đặc biệt ở `M2` với 34/66 lỗi là `Esca` bị dự đoán nhầm thành `Black rot`) do sự tương đồng về đốm hoại tử nâu sẫm khi thu nhỏ ảnh về `128 × 128`.
-- **Hành vi diễn giải (XAI trên 20 ảnh Test):** `KernelSHAP` trên `M1` ghi nhận nhóm đặc trưng màu sắc **HSV** có đóng góp trung bình cao nhất ($\text{mean } |\text{SHAP}| = 0,01074$), tiếp theo là **GLCM** ($0,00916$) và **LBP** ($0,00819$). `Grad-CAM` cho thấy `M3` (lưới $4 \times 4$) tập trung vùng nóng bao phủ khu vực đốm bệnh tốt hơn `M2` (lưới $32 \times 32$ thường kích hoạt phân tán sang mảng xanh hoặc mép lá), song một số bản đồ vẫn lan nhẹ ra cuống hoặc phông nền.
+- **Phân tích lỗi:** Tại seed 42, M1, M2 và M3 lần lượt có 14, 66 và 12 dự đoán sai trên 812 ảnh Test. Cặp lớp Esca và Black rot có sự nhầm lẫn đáng chú ý, đặc biệt ở M2 với 34/66 lỗi (51,52%) là ảnh Esca bị dự đoán thành Black rot. Nguyên nhân cụ thể của sự nhầm lẫn chưa được kiểm chứng bằng thực nghiệm chuyên biệt.
+- **Khả năng diễn giải (XAI trên 20 ảnh Test):** KernelSHAP trên M1 ghi nhận giá trị tuyệt đối SHAP trung bình của nhóm HSV là 0,01074, tiếp theo là GLCM (0,00916) và LBP (0,00819). Grad-CAM trên M2 (lưới 32 × 32) và M3 (lưới 4 × 4) cho phép quan sát các vùng ảnh liên quan đến dự đoán. Một số bản đồ nhiệt bao phủ vùng có biểu hiện tổn thương, trong khi một số khác mở rộng sang vùng lá xanh, cuống hoặc phông nền. Các kết quả chỉ mang tính diễn giải mô tả, không chứng minh quan hệ nhân quả hoặc khả năng định vị chính xác vùng bệnh.
 - **Rủi ro khái quát hóa:** Hiệu năng cao trên PlantVillage chưa được kiểm chứng trên ảnh chụp ngoài thực địa; không có mặt nạ tổn thương chuẩn để định lượng độ chính xác định vị của Grad-CAM.
+- **Giới hạn thực nghiệm:** Kết quả phụ thuộc vào giao thức phân chia dữ liệu, kích thước ảnh 128 × 128, ngân sách huấn luyện và môi trường phần cứng đã sử dụng. Nghiên cứu chưa được tái lập toàn trình trong một môi trường độc lập. Kết quả không đủ cơ sở để khẳng định một mô hình vượt trội trong mọi điều kiện sử dụng.
