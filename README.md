@@ -1,23 +1,136 @@
-# Đánh giá thực nghiệm hiệu năng và khả năng diễn giải của CNN so với học máy truyền thống trên đặc trưng thủ công trong nhận diện bệnh lá nho
+# Nhận diện bệnh lá nho bằng học máy và học sâu
 
-Kho lưu trữ mã nguồn, hồ sơ quản trị dữ liệu và kết quả thực nghiệm của **Dự án 10** — Học phần *Phương pháp nghiên cứu trong Khoa học Tự nhiên* (Trường Đại học Sư phạm – Đại học Đà Nẵng).
+**Đánh giá thực nghiệm hiệu năng và khả năng diễn giải của mạng nơ-ron tích chập (CNN) so với học máy truyền thống trên đặc trưng thủ công trong nhận diện bệnh lá nho.**
 
-- **Sinh viên thực hiện:** Nguyễn Thị Hoàng Anh (MSSV: `3120225007` – Lớp `25CNTT3`)
-- **Giảng viên hướng dẫn:** PGS.TS Trần Văn Hưng
-- **Kho mã nguồn GitHub:** https://github.com/Acillei/grape-leaf-disease
-- **Thư mục Benchmark (Google Drive):** https://drive.google.com/drive/folders/1Y5eaz1kKHQzuIzfuoMAYBB53g1jGn5Or
-- **Thư mục Kết quả XAI (Google Drive):** https://drive.google.com/drive/folders/1CeZJpp-SsWNzyuYTfVGjJOn8CK5l0jns
-- **Video Demo (3 phút):** `[Chèn link Google Drive / YouTube Video Demo tại đây]`
+Dự án 10 — Học phần Phương pháp nghiên cứu trong Khoa học Tự nhiên.
+
+Trường Đại học Sư phạm – Đại học Đà Nẵng, 2026.
 
 ---
 
-## 1. Cấu trúc thư mục
+## 1. Tổng quan
 
-```text
-grape-leaf-disease/
-├── 01_Notebook_Code/          # Notebook Colab tái lập toàn bộ pipeline và mã nguồn Python
-├── 02_Data_Manifests/         # Manifest phân chia tập (holdout, 5-fold x 3 seed, XAI subset) và checksum SHA-256
-├── 03_DMP_Metadata/           # Data_Card.md, Model_Card.md, Protocol_v1_1.pdf, environment.json
-├── 04_Results/                # benchmark.csv (99 lượt), cv_summary.csv, test_metrics.csv, statistics.csv, latency.csv, XAI/
-├── requirements.txt           # Danh sách thư viện và phiên bản thực nghiệm
-└── README.md                  # Tài liệu hướng dẫn này
+Nghiên cứu đánh giá và so sánh hiệu năng phân loại, chi phí tính toán và khả năng diễn giải của các phương pháp học máy truyền thống và học sâu trong bài toán nhận diện bệnh lá nho.
+
+Bốn mô hình được thực nghiệm trên cùng một giao thức đánh giá:
+
+| Mô hình | Phương pháp |
+|---|---|
+| M0 | DummyClassifier – Baseline |
+| M1 | SVM-RBF kết hợp đặc trưng HSV, GLCM và LBP |
+| M2 | Custom CNN |
+| M3 | MobileNetV2 – Transfer Learning |
+
+## 2. Dữ liệu nghiên cứu
+
+- **Dataset:** PlantVillage.
+- **Nguồn:** https://huggingface.co/datasets/mohanty/PlantVillage
+- **Configuration:** color.
+- **Giấy phép được công bố:** CC BY-SA 3.0.
+- **Revision:** `9e97599868962bd0079b8db4b7f1efa9185fa1e7`
+
+### Phân bố dữ liệu
+
+| Lớp | Số lượng ảnh |
+|---|---:|
+| Black rot | 1.180 |
+| Esca | 1.383 |
+| Healthy | 423 |
+| Leaf blight | 1.076 |
+| **Tổng cộng** | **4.062** |
+
+### Thiết kế thực nghiệm
+
+- Development: 3.250 ảnh.
+- Test: 812 ảnh.
+- Tổng số nhóm ảnh: 1.326.
+- Group-aware Cross-validation: 5-fold.
+- Random seeds: 42, 123, 2026.
+- Chỉ số đánh giá chính: Macro-F1.
+- Kiểm soát rò rỉ dữ liệu bằng SHA-256, pHash và grouping.
+
+## 3. Kết quả thực nghiệm
+
+Benchmark chính thức gồm 87 lượt fit và 12 lượt đánh giá trên tập Test.
+
+| Mô hình | Accuracy | Macro-F1 |
+|---|---:|---:|
+| M0 – DummyClassifier | 25,94% | 24,81% |
+| M1 – SVM-RBF | 98,28% | 98,42% |
+| M2 – Custom CNN | 91,75% | 92,48% |
+| M3 – MobileNetV2 | **98,44%** | **98,74%** |
+
+Các giá trị được tính trung bình trên ba seed thực nghiệm.
+
+### Kết quả kiểm định thống kê
+
+- So sánh: M2 − M1.
+- Chênh lệch Macro-F1 tại seed 42: −6,16 điểm phần trăm.
+- Khoảng tin cậy 95%: [−9,44; −3,43] điểm phần trăm.
+- Kiểm định hoán vị ghép cặp một phía: p = 1,0.
+
+Kết quả thực nghiệm không ủng hộ giả thuyết CNN tự xây dựng vượt trội hơn SVM-RBF. MobileNetV2 đạt Macro-F1 trung bình cao nhất, tuy nhiên sự khác biệt với SVM chỉ được đánh giá dưới góc độ mô tả.
+
+## 4. Explainable AI (XAI)
+
+Nghiên cứu sử dụng hai phương pháp diễn giải:
+
+- **KernelSHAP:** Phân tích đóng góp của các đặc trưng HSV, GLCM và LBP đối với SVM.
+- **Grad-CAM:** Trực quan hóa các vùng ảnh có ảnh hưởng tích cực đến dự đoán của CNN.
+
+Phân tích được thực hiện trên 20 ảnh Test, gồm 5 ảnh thuộc mỗi lớp.
+
+Kết quả XAI mang tính diễn giải mô tả, không chứng minh quan hệ nhân quả hoặc độ chính xác định vị vùng bệnh.
+
+## 5. Cấu trúc repository
+
+- `scripts/` – Mã nguồn Python.
+- `configs/` – Cấu hình thực nghiệm.
+- `manifests/` – Manifest dữ liệu và phân chia tập.
+- `docs/` – Hồ sơ dữ liệu và tài liệu nghiên cứu.
+- `results/` – Kết quả và báo cáo kiểm tra dữ liệu.
+- `artifacts/` – Sản phẩm trung gian.
+- `tests/` – Kiểm thử mã nguồn.
+- `01_Data_Preparation.ipynb` – Notebook chuẩn bị dữ liệu.
+- `02_Pilot_Experiment.ipynb` – Notebook thực nghiệm sơ bộ.
+- `requirements.txt` – Danh sách thư viện.
+
+Phiên bản hiện tại trên GitHub chứa pipeline chuẩn bị dữ liệu, manifest và mã nguồn Pilot. Bộ mã nguồn và kết quả thực nghiệm hoàn chỉnh được lưu trong gói sản phẩm nghiên cứu.
+
+## 6. Môi trường thực nghiệm
+
+| Thành phần | Phiên bản |
+|---|---|
+| GPU | NVIDIA Tesla T4 |
+| TensorFlow | 2.21.0 |
+| NumPy | 2.4.6 |
+| scikit-learn | 1.6.1 |
+| scikit-image | 0.25.2 |
+| Pillow | 11.3.0 |
+
+Tệp requirements.txt cung cấp danh sách dependency, không phải lockfile đầy đủ của toàn bộ môi trường thực nghiệm.
+
+## 7. Kết quả và sản phẩm nghiên cứu
+
+- [Kết quả Benchmark](https://drive.google.com/drive/folders/1Y5eaz1kKHQzuIzfuoMAYBB53g1jGn5Or)
+- [Kết quả SHAP và Grad-CAM](https://drive.google.com/drive/folders/1CeZJpp-SsWNzyuYTfVGjJOn8CK5l0jns)
+- [Data Manifests](./manifests/)
+- [Data Card](./docs/data_card.md)
+- [PlantVillage Dataset](https://huggingface.co/datasets/mohanty/PlantVillage)
+
+Các tài nguyên trên Google Drive có thể yêu cầu quyền truy cập.
+
+## 8. Hạn chế nghiên cứu
+
+- Dữ liệu PlantVillage chủ yếu được thu thập trong điều kiện tương đối kiểm soát.
+- Chưa đánh giá khả năng khái quát hóa trên dữ liệu thực địa.
+- Chưa đánh giá định lượng khả năng định vị vùng bệnh của Grad-CAM.
+- Chưa kiểm chứng tái lập toàn trình trong môi trường độc lập.
+- Mô hình phục vụ mục đích nghiên cứu, không thay thế chuyên gia chẩn đoán bệnh cây.
+
+## 9. Tài liệu tham khảo tiêu biểu
+
+1. Mohanty, Hughes & Salathé (2016). Using Deep Learning for Image-Based Plant Disease Detection. https://doi.org/10.3389/fpls.2016.01419
+2. Padol & Yadav (2016). SVM classifier based grape leaf disease detection. https://doi.org/10.1109/CASP.2016.7746160
+3. Lundberg & Lee (2017). A Unified Approach to Interpreting Model Predictions.
+4. Selvaraju et al. (2017). Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based Localization. https://doi.org/10.1109/ICCV.2017.74
