@@ -207,7 +207,7 @@ def write_contact_sheet(path: Path, pairs: list[dict[str, object]]) -> None:
                 except Exception:
                     pass
             draw.rectangle((0, row_index * tile_size[1] + 238, 512, row_index * tile_size[1] + 256), fill="white")
-            draw.text((4, row_index * tile_size[1] + 240), f"#{page_index+row_index+1} {pair['label_a']} / {pair['label_b']} h={pair['hamming']}", fill="black")
+            draw.text((4, row_index * tile_size[1] + 240), f"#{page_index+row_index+1} {pair.get('label_a', '')} / {pair.get('label_b', '')} h={pair.get('hamming', '')}", fill="black")
         suffix = "" if page_index == 0 else f"_page_{page_index // page_size + 1:03d}"
         sheet.save(path.with_name(path.stem + suffix + path.suffix))
 

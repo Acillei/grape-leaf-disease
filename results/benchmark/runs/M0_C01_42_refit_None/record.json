@@ -1,0 +1,14 @@
+{
+  "run_id": "M0_C01_42_refit_None",
+  "phase": "refit",
+  "model": "M0",
+  "config": "C01",
+  "seed": 42,
+  "fold": null,
+  "status": "PASS",
+  "train_n": 3250,
+  "validation_n": 0,
+  "fit_seconds": 0.0005299959998410486,
+  "checkpoint_sha256": "aaa24292d8fd6771f8699861e48a85fafddf4627992d9a191f2828a59a3f1f9f",
+  "model_bytes": 615
+}

@@ -1,0 +1,234 @@
+{
+  "protocol": "1.1",
+  "seed": 42,
+  "fold": 0,
+  "development_only": true,
+  "official_result": false,
+  "status": "RUNNING",
+  "models": [
+    {
+      "model": "M0",
+      "status": "PASS",
+      "fit_seconds": 0.004881327000020974,
+      "accuracy": 0.25806451612903225,
+      "macro_precision": 0.2580576360889263,
+      "macro_recall": 0.26150177086054766,
+      "validation_macro_f1": 0.24888714360788394,
+      "confusion_matrix": [
+        [
+          47,
+          44,
+          45,
+          48
+        ],
+        [
+          50,
+          52,
+          57,
+          65
+        ],
+        [
+          14,
+          13,
+          18,
+          22
+        ],
+        [
+          45,
+          43,
+          37,
+          51
+        ]
+      ],
+      "model_bytes": 615,
+      "latency_ms": {
+        "median": 0.2718000000641041,
+        "p95": 0.5514805000075285,
+        "mean": 0.301263081412124,
+        "n": 651
+      }
+    },
+    {
+      "model": "M1",
+      "status": "PASS",
+      "train_feature_seconds": 46.39753706600004,
+      "validation_feature_seconds": 11.565558921000047,
+      "fit_seconds": 0.20580754900004194,
+      "xai_seconds": 14.373037371999999,
+      "shap_group_mean_abs": {
+        "HSV": 0.010148156734541395,
+        "GLCM": 0.007277966741878638,
+        "LBP": 0.00835688887244414
+      },
+      "accuracy": 0.9339477726574501,
+      "macro_precision": 0.9470995596532269,
+      "macro_recall": 0.9468432382834556,
+      "validation_macro_f1": 0.9463819183090687,
+      "confusion_matrix": [
+        [
+          174,
+          10,
+          0,
+          0
+        ],
+        [
+          22,
+          200,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          67,
+          0
+        ],
+        [
+          4,
+          5,
+          0,
+          167
+        ]
+      ],
+      "model_bytes": 955041,
+      "latency_ms": {
+        "median": 18.63377400002264,
+        "p95": 29.938000500010276,
+        "mean": 20.801423147465563,
+        "n": 651
+      }
+    },
+    {
+      "model": "M2",
+      "status": "PASS",
+      "build_seconds": 2.6186342270000296,
+      "parameters": 93764,
+      "epoch_seconds": [
+        22.398214679000034,
+        1.8851075420000143,
+        1.5782407220000323,
+        1.5176459670000213,
+        1.4969955430000255,
+        1.5166774120000355,
+        1.5068220470000142,
+        1.5108694589999914,
+        1.7046858420000035,
+        1.6354861689999325,
+        1.5771888350000154,
+        1.5093365469999753,
+        1.5151691160000382,
+        1.5153253789999326,
+        1.5234811529999206
+      ],
+      "fit_seconds": 45.32186421000006,
+      "epochs": 15,
+      "best_epoch": 13,
+      "xai_seconds": 0.8783026319999863,
+      "accuracy": 0.8847926267281107,
+      "macro_precision": 0.8992850002904322,
+      "macro_recall": 0.8937987355360408,
+      "validation_macro_f1": 0.8943348009351695,
+      "confusion_matrix": [
+        [
+          160,
+          19,
+          5,
+          0
+        ],
+        [
+          18,
+          205,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          64,
+          0
+        ],
+        [
+          18,
+          11,
+          0,
+          147
+        ]
+      ],
+      "model_bytes": 1173688,
+      "latency_ms": {
+        "median": 11.05965700003253,
+        "p95": 16.31410400000277,
+        "mean": 12.188990536101239,
+        "n": 651
+      }
+    },
+    {
+      "model": "M3",
+      "status": "RUNNING"
+    }
+  ],
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "versions": {
+    "tensorflow": "2.21.0",
+    "shap": "0.54.1",
+    "sklearn": "1.6.1",
+    "skimage": "0.25.2",
+    "numpy": "2.4.6"
+  },
+  "gpu": [
+    "PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')"
+  ],
+  "xai_ids": [
+    "img-b06e9061ec364d61",
+    "img-1d122c8e7b51d1bd",
+    "img-ccbed351508707b3",
+    "img-1306a17acc82f4e6",
+    "img-b54fdf66789d4838",
+    "img-e000c72592ce9aeb",
+    "img-986cc21e71bd4337",
+    "img-fb2364f71c101d1e",
+    "img-d29b9e52eadfc339",
+    "img-7ef9389b1fa93583",
+    "img-c432036df62551bd",
+    "img-2091d35dda148189"
+  ],
+  "shap_background_ids": [
+    "img-e3ea41d48fd22e8c",
+    "img-722bbd7ace0e8579",
+    "img-109ccbaae8047133",
+    "img-8d8cdf6311d7e839",
+    "img-2e2d5b3474258996",
+    "img-5b3d6c8dbd55a58f",
+    "img-38dc66e17516b144",
+    "img-c828a0c27264479f",
+    "img-11b7998cf8add306",
+    "img-d1ee080dccb38b5c",
+    "img-acee59a3b495c435",
+    "img-80ef98b80e011551",
+    "img-a13308fd98b22b67",
+    "img-f762a02ce0be4678",
+    "img-c6c56e98e98f76d9",
+    "img-d410a0d45e697b23",
+    "img-c25c72fc6f680bb4",
+    "img-665449bbd6eb0f82",
+    "img-298c09e19ab1e492",
+    "img-46e4fe375e2c4cd3",
+    "img-e1bad1a2201dcfdd",
+    "img-dba882ffd456d79f",
+    "img-ea66990c9c5e2dd3",
+    "img-8fb3897a2d06b006",
+    "img-5eb1eedb0a23baaf",
+    "img-738ed33cfa9931a2",
+    "img-1865064fcfdbd412",
+    "img-7425643e51ab8801",
+    "img-a42b8e9db2aedb98",
+    "img-b216a0419f5a9000"
+  ],
+  "labels": [
+    "Black rot",
+    "Esca",
+    "Healthy",
+    "Leaf blight"
+  ],
+  "image_load_seconds": 4.3371610729999475
+}

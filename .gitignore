@@ -28,6 +28,8 @@ weights/
 *.safetensors
 *.h5
 *.onnx
+*.keras
+*.joblib
 
 # Credentials and local configuration
 .env
@@ -53,5 +55,4 @@ cache/
 !manifests/checksums.sha256
 !results/*.csv
 !results/*.json
-.vscode/
 .vscode/

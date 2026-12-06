@@ -1,0 +1,13 @@
+{
+  "status": "not_run",
+  "official_result": false,
+  "reason": [
+    "workspace initially contained no dataset",
+    "no approved development split",
+    "no existing model configuration"
+  ],
+  "seed": 42,
+  "folds": 1,
+  "models_requested": ["Dummy", "SVM-RBF", "Custom CNN", "MobileNetV2"],
+  "note": "No split, tuning, 84-run experiment, or self-generated result was performed."
+}

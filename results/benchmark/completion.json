@@ -1,0 +1,7 @@
+{
+  "status": "COMPLETE",
+  "fits": 87,
+  "test_evaluations": 12,
+  "statistics": "group bootstrap and paired permutation",
+  "xai": "separate task; not executed"
+}

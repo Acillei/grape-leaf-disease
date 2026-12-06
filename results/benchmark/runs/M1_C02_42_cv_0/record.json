@@ -1,0 +1,22 @@
+{
+  "run_id": "M1_C02_42_cv_0",
+  "phase": "cv",
+  "model": "M1",
+  "config": "C02",
+  "seed": 42,
+  "fold": 0,
+  "status": "PASS",
+  "train_n": 2599,
+  "validation_n": 651,
+  "fit_seconds": 0.2770590530003574,
+  "accuracy": 0.946236559139785,
+  "macro_precision": 0.9568249058633673,
+  "macro_recall": 0.9560761928289102,
+  "macro_f1": 0.9561378201650085,
+  "f1_Black rot": 0.9182058047493403,
+  "f1_Esca": 0.9324324324324325,
+  "f1_Healthy": 1.0,
+  "f1_Leaf blight": 0.9739130434782609,
+  "confusion_matrix": "[[174, 10, 0, 0], [16, 207, 0, 1], [0, 0, 67, 0], [5, 3, 0, 168]]",
+  "prediction_sha256": "f37d49f339a3a6bc2c83b6448d626904a88fa6cf34e003220f14df4ce0a467dd"
+}

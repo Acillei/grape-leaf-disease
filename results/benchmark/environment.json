@@ -1,0 +1,25 @@
+{
+  "protocol": "1.1",
+  "manifest_checksums": {
+    "dataset_manifest.csv": "8d9f807ea2075cd664339407522db60f5a53759728ed5db66e8b31bd34f2b0db",
+    "holdout.csv": "be9e266fe71ac47e0ce647cf7291200f132dd2073126bd015167387fbb50fe0a",
+    "cv_seed_42.csv": "9240b9c19b767f404a5dd97748efd0421d991239fa9882d2ba6badcbb64089f4",
+    "cv_seed_123.csv": "d878981a003f55689b89d4e236aa52609830c4d86540371b4a5e243b42882217",
+    "cv_seed_2026.csv": "cb3ac78c79ed991172fc6c35a603a479d57d1db70151e30910bb0da614796b0e",
+    "xai_subset.csv": "ae94ec99a98b2a9a325c9f124f19645b988688a061edd07fb9bd8ce190027378"
+  },
+  "script": "cfffc3935c2c33186e51988ad79524f5e6ecf3e0fb60b1645a08d635be96f7c2",
+  "pilot_script": "b507f3f9a292e5e360f4c7a5efa07a9456c58b520931a1297e1f4a83e1556866",
+  "tensorflow": "2.21.0",
+  "sklearn": "1.6.1",
+  "skimage": "0.25.2",
+  "numpy": "2.4.6",
+  "pillow": "11.3.0",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "gpu": [
+    "/physical_device:GPU:0"
+  ],
+  "gpu_details": [
+    "{'compute_capability': (7, 5), 'device_name': 'Tesla T4'}"
+  ]
+}

@@ -1,27 +1,21 @@
-# TASK-04 data card
+# Data Card
 
-## Source
+## Dataset
 
-Dataset: `mohanty/PlantVillage` on Hugging Face, configuration `color` (original RGB images). The dataset card reports 54,306 images, pre-defined 80/20 train/test splits preserving leaf grouping, and license `CC BY-SA 3.0`.
+Nguồn là [mohanty/PlantVillage](https://huggingface.co/datasets/mohanty/PlantVillage), configuration `color`, revision `9e97599868962bd0079b8db4b7f1efa9185fa1e7`. Giấy phép công bố: CC BY-SA 3.0. Snapshot cục bộ được ghi nhận 4.062 ảnh thuộc bốn lớp: Black rot 1.180, Esca 1.383, Healthy 423 và Leaf blight 1.076.
 
-Source: <https://huggingface.co/datasets/mohanty/PlantVillage>
+## Tiền xử lý và grouping
 
-The exact revision used must be recorded in `results/manifest_validation.json` when the source export is supplied. `main` is not accepted as a reproducibility substitute for a commit SHA.
+Ảnh được kiểm tra khả năng giải mã, kích thước và image ID. Mỗi ảnh có SHA-256; pHash 64-bit dùng để phát hiện gần trùng. Union-Find gom các ảnh có leaf_id hợp lệ, SHA-256 trùng tuyệt đối, hoặc pHash cùng nhãn với Hamming không quá 4. Ứng viên Hamming 5–6 và xung đột khác nhãn được giữ trong log/contact sheet để duyệt, không tự xóa. leaf_id dạng fallback không được xem là metadata lá gốc.
 
-The Colab notebook resolves the requested revision through the Hugging Face Hub API, records the resulting commit SHA in `results/source_provenance.json`, and passes that SHA to `load_dataset`.
+## Chia dữ liệu
 
-## Labels retained
+Holdout Test khóa gồm 812 ảnh và 265 nhóm; Development gồm 3.250 ảnh. Holdout dùng StratifiedGroupKFold 5-fold với shuffle và random_state 42, chọn fold đầu tiên. Development CV dùng 5 fold với seed 42, 123 và 2026. XAI sử dụng 20 ảnh Test, 5 ảnh/lớp. Không augmentation.
 
-`Black rot`, `Esca`, `Leaf blight`, and `Healthy`. All other labels are excluded.
+## Leakage control
 
-## Grouping and leakage control
+Đã kiểm tra overlap giữa Test và Development theo image_id, group_id và SHA-256; các manifest khớp cả `checksums.sha256` và `results/benchmark/environment.json`. Mỗi fold CV của ba seed 42, 123 và 2026 không có giao nhóm train/validation.
 
-Groups are formed with Union-Find from valid `leaf_id`, exact SHA-256 matches, and same-label 64-bit pHash pairs with Hamming distance ≤4. Hamming distance 5–6 is retained in `results/near_duplicate_candidates.csv` for contact-sheet review. Cross-label near-duplicate candidates are recorded in `results/label_conflicts.csv`; they are not silently merged. Missing leaf IDs get unique fallback IDs and are never collapsed into one group.
+## Hạn chế và thiên lệch
 
-## Frozen evaluation design
-
-Holdout is the first fold of `StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)`. Development-only CV uses five folds with seeds 42, 123, and 2026. The XAI subset is 160 Test images, 40 per class, sampled without replacement with seed 2026. No data augmentation is used.
-
-## Current status
-
-The workspace has no downloaded/exported dataset snapshot, so counts, manifests and QC are currently headers/status placeholders. No scientific result is implied.
+PlantVillage là dữ liệu ảnh lá được thu thập trong điều kiện tương đối kiểm soát. Nền, ánh sáng, góc chụp, giống cây và cách gán nhãn có thể tạo bias. Hiệu năng trên bộ này không bảo đảm khi triển khai ở vườn nho thực địa, nơi có che khuất, nền phức tạp, bệnh đồng thời và chất lượng ảnh không đồng đều. Kết quả chỉ hỗ trợ nghiên cứu, không thay thế chuyên gia.

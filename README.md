@@ -1,80 +1,99 @@
-# Grape leaf disease model comparison — data/pilot handoff
+# Đánh giá mô hình nhận diện bệnh lá nho
 
-Repo hiện chưa có dữ liệu, notebook, script hay cấu hình nghiên cứu trước đó. Bộ khung này chỉ chuẩn bị dữ liệu và pilot; không thay đổi giao thức, không sinh kết quả nghiên cứu chính thức và không chốt cách chia tập.
+Mã nguồn phục vụ đề tài **Đánh giá thực nghiệm hiệu năng và khả năng diễn giải của mạng nơ-ron tích chập (CNN) so với học máy truyền thống trên đặc trưng thủ công trong nhận diện bệnh lá nho**. Repository tuân thủ Protocol Freeze v1.1.
 
-## Nguồn dữ liệu theo protocol freeze v1.0
+## Mục tiêu
 
-- Dataset: Hugging Face `mohanty/PlantVillage`, configuration **color**.
-- Các lớp giữ lại: `Black rot`, `Esca`, `Leaf blight`, `Healthy` (tương ứng tên thư mục PlantVillage `Grape___Black_rot`, `Grape___Esca`, `Grape___Leaf_blight`, `Grape___healthy`).
-- Nguồn: <https://huggingface.co/datasets/mohanty/PlantVillage>.
-- Giấy phép được công bố trong repository: **CC BY-SA 3.0**. Kiểm tra lại tệp LICENSE/README của snapshot tải về trước khi dùng để công bố.
-- Revision: **chưa có trong workspace**. Khi chạy TASK-04, bắt buộc truyền commit SHA bằng `--dataset-revision`.
+So sánh Macro-F1 và khả năng diễn giải của bốn mô hình trên bốn lớp bệnh lá nho, với chia dữ liệu theo nhóm để hạn chế rò rỉ giữa cùng lá/trùng ảnh.
 
-## TASK-04 freeze
+## Dữ liệu và giao thức
 
-Pipeline mới nằm ở [scripts/task04_manifest.py](./scripts/task04_manifest.py). Pipeline dùng Union-Find cho `leaf_id` hợp lệ, SHA-256 trùng, pHash-64 cùng nhãn với Hamming ≤4; Hamming 5–6 tạo contact sheet; xung đột nhãn được ghi lại. Holdout là fold đầu của `StratifiedGroupKFold(5, shuffle=True, random_state=42)`, CV development dùng seed 42/123/2026, XAI lấy 40 ảnh/lớp từ Test với seed 2026, không augmentation. Các file đầu ra nằm trong `manifests/` và `results/`.
+- Dataset: [mohanty/PlantVillage](https://huggingface.co/datasets/mohanty/PlantVillage), configuration `color`.
+- Revision khóa: `9e97599868962bd0079b8db4b7f1efa9185fa1e7`.
+- Giấy phép công bố: CC BY-SA 3.0.
+- Lớp: Black rot, Esca, Healthy, Leaf blight.
+- Tổng: 4.062 ảnh; Development: 3.250; Test khóa: 812.
+- Nhóm: 1.326; nhóm Test: 265.
+- Holdout: StratifiedGroupKFold 5-fold, shuffle=True, random_state=42; CV Development dùng 5-fold với seed 42, 123, 2026.
+- Không augmentation; chỉ số chính là Macro-F1.
 
-## Chạy chuẩn bị dữ liệu
+Các số đếm trên được đối chiếu với manifest và khớp: Black rot 1.180, Esca 1.383, Healthy 423, Leaf blight 1.076. Benchmark và XAI chính thức hiện có trong `results/benchmark/` và `results/xai/`.
 
-`prepare_data.py` là script legacy của lần bàn giao trước, không tạo các split theo protocol freeze. Để tạo sản phẩm TASK-04, dùng lệnh sau:
+## Mô hình
 
-```powershell
-python scripts/task04_manifest.py `
-  --source-csv <hf-color-export.csv> `
-  --dataset-revision <commit-sha> `
-  --out-root .
+- M0: DummyClassifier.
+- M1: SVM-RBF trên HSV + GLCM + LBP, tổng 122 đặc trưng.
+- M2: Custom CNN.
+- M3: MobileNetV2 với backbone ImageNet đóng băng.
+
+Benchmark chính thức gồm 87 lượt fit và 12 lượt đánh giá Test; `completion.json` COMPLETE và `test_gate.json` GO. Macro-F1 Test trung bình tính lại từ `test_metrics.csv`: M0 24,81%; M1 98,42%; M2 92,48%; M3 98,74%. XAI dùng KernelSHAP và Grad-CAM trên 20 ảnh Test, 5 ảnh mỗi lớp. H1 về ưu thế M2 so với M1 không được dữ liệu thực nghiệm ủng hộ; khoảng tin cậy của M2−M1 là [-0,0944; -0,0343], và M3 chỉ so sánh mô tả, không tuyên bố khác biệt có ý nghĩa thống kê với M1.
+
+## Cấu trúc
+
+```
+scripts/       mã chuẩn bị dữ liệu, pilot, benchmark và XAI
+configs/       cấu hình C01
+manifests/     manifest khóa, review decisions và checksum
+results/       QC, GO/NO-GO và kết quả theo giai đoạn
+artifacts/     bản ghi pilot/dữ liệu hiện có
+docs/          Data Card, Model Card và tài liệu giao thức
+tests/         kiểm thử đơn vị
+01_Data_Preparation.ipynb
+02_Experiments_and_XAI.ipynb
 ```
 
-Lệnh trên tạo `manifests/`, `results/` và contact sheet khi có dữ liệu thật. Nếu thiếu source CSV hoặc revision, trạng thái phải là `NO_GO`.
+Ảnh gốc, cache, checkpoint/trọng số lớn, ZIP sao lưu, token và credential không thuộc repository.
+
+## Cài đặt
 
 ```powershell
-python scripts/prepare_data.py `
-  --dataset-root <path-to-PlantVillage>/color `
-  --dataset-version <tag-or-commit> `
-  --out-dir artifacts/data
+python -m pip install -r requirements.txt
 ```
 
-Lệnh tạo manifest có các cột `path`, `label`, `leaf_id`, `leaf_id_fallback`, `sha256`, `group_id`, `near_duplicate_candidate`, cùng bảng đếm trước/sau lọc và provenance. `group_id` gom tối thiểu theo SHA-256; các ứng viên gần trùng chỉ được đánh dấu để kiểm tra, không bị xóa. Do chưa có metadata lá, `leaf_id` được đánh dấu fallback.
+Môi trường Benchmark được ghi trong `results/benchmark/environment.json`: TensorFlow 2.21.0, scikit-learn 1.6.1, scikit-image 0.25.2, NumPy 2.4.6, Pillow 11.3.0 và GPU Tesla T4.
+`requirements.txt` cung cấp dải dependency để tái lập; không phải lockfile đầy đủ cho toàn bộ môi trường Benchmark. Các phiên bản xác minh chính thức nằm trong `environment.json`.
 
-## Pilot
+## Chuẩn bị dữ liệu
+
+Notebook [01_Data_Preparation.ipynb](./01_Data_Preparation.ipynb) khóa revision qua Hugging Face Hub, chạy QC/deduplication, dùng `manifests/review_decisions.csv`, kiểm tra checksum và leakage. Không tải lại qua `main` khi đã có revision SHA.
+
+Có thể chạy script:
 
 ```powershell
-python scripts/run_pilot.py `
-  --manifest artifacts/data/manifest.csv `
-  --config <approved-config.json> `
-  --out-dir artifacts/pilot
+python scripts/task04_manifest.py --source-csv <hf-color-export.csv> --dataset-revision 9e97599868962bd0079b8db4b7f1efa9185fa1e7 --out-root .
 ```
 
-Script chỉ chạy khi có development split hợp lệ và cấu hình đã có sẵn. Nếu thiếu một trong hai, chạy:
+## Pilot, Benchmark và XAI
+
+Pilot một fold seed 42:
 
 ```powershell
-python scripts/run_pilot.py --smoke --out-dir artifacts/pilot
+python scripts/run_pilot.py --manifest manifests/cv_seed_42.csv --config configs/C01.json --out-dir results/pilot_reproduced
 ```
 
-Smoke test không phải kết quả chính thức. Pilot chính thức (nếu đủ điều kiện) chỉ là **một fold, seed 42**, theo thứ tự Dummy, SVM-RBF, Custom CNN, rồi MobileNetV2 nếu cấu hình đã có. Không có vòng tinh chỉnh và không chạy 84 lượt.
-
-## Chuẩn bị GitHub/Colab
-
-- [requirements.txt](./requirements.txt) chứa dependency cho Colab.
-- [.gitignore](./.gitignore) loại trừ dữ liệu ảnh, cache, môi trường ảo, token/credential, log, archive và model weights; không xóa file thực tế.
-- [01_Data_Preparation.ipynb](./01_Data_Preparation.ipynb) là notebook Colab hiện hành: chỉ clone/cập nhật GitHub, khóa revision SHA qua Hugging Face Hub API, cài thư viện, tải dataset, chạy TASK-04 và tạo ZIP tải về `/content`. Notebook không kết nối hoặc ghi Google Drive. [TASK_04_Data_Preparation.ipynb](./TASK_04_Data_Preparation.ipynb) được giữ lại để đối chiếu lịch sử.
-- Notebook dùng URL chính thức `https://github.com/Acillei/grape-leaf-disease.git`, không tạo `REPO_DIR` trước khi clone, và có hàm recovery ZIP. Nếu cần duyệt contact sheet, tạo CSV `path_a,path_b,decision` với quyết định `merge`, `separate` hoặc `conflict_resolved`, rồi chạy lại pipeline với `--review-csv`.
-- Mỗi giai đoạn quan trọng đều tạo ZIP checkpoint. Người dùng tự tải ZIP về máy tính và tự nộp lên Google Drive nếu cần.
-
-GitHub repository dự kiến: `grape-leaf-disease`. Sau khi tạo repository trống trên GitHub, chạy cục bộ:
+Benchmark (chỉ chạy lại khi chủ động muốn tái lập, không cần nếu dùng kết quả đã có):
 
 ```powershell
-git remote add origin https://github.com/<OWNER>/grape-leaf-disease.git
-git add .
-git commit -m "Prepare TASK-04 Colab pipeline"
-git branch -M main
-git push -u origin main
+python scripts/run_benchmark.py --out-dir results/benchmark_reproduced
 ```
 
-Các lệnh push trên chưa được chạy bởi agent.
+XAI (không huấn luyện lại; dùng model/cache và benchmark đã có):
 
-`scripts/prepare_data.py` và `scripts/run_pilot.py` là code legacy của bàn giao trước; pipeline protocol hiện hành là `scripts/task04_manifest.py`. Unit tests tách biệt nằm trong `tests/test_task04_manifest.py` và chỉ dùng ảnh tạm.
+```powershell
+python scripts/run_xai.py --benchmark results/benchmark --out-dir results/xai_reproduced
+```
 
-## Trạng thái bàn giao ban đầu
+Chỉ chạy huấn luyện khi có manifest Development hợp lệ và không dùng Test để tuning. Để tái sử dụng kết quả, đọc các CSV/JSON/NPZ/weights đã lưu trong thư mục kết quả; không cần huấn luyện lại. Các Pilot partial được giữ riêng và không được gộp vào Benchmark chính thức.
 
-Vì workspace ban đầu trống và chưa có dataset/config/split được duyệt, chưa có số ảnh thực tế, chưa có fold hợp lệ và chưa có kết quả mô hình. Các file trong `artifacts/` chỉ là log/trạng thái bàn giao, không phải kết quả nghiên cứu.
+## Hạn chế
+
+PlantVillage chủ yếu là ảnh có kiểm soát, nền và điều kiện thu thập có thể tạo bias. Kết quả có thể không khái quát trực tiếp sang ảnh thực địa, nhiều giống cây, ánh sáng, nền và mức độ bệnh khác nhau. Mô hình không thay thế chuyên gia chẩn đoán.
+
+## Liên kết
+
+- Dataset: https://huggingface.co/datasets/mohanty/PlantVillage
+- GitHub: https://github.com/Acillei/grape-leaf-disease
+- Benchmark: https://drive.google.com/drive/folders/1Y5eaz1kKHQzuIzfuoMAYBB53g1jGn5Or
+- XAI: https://drive.google.com/drive/folders/1CeZJpp-SsWNzyuYTfVGjJOn8CK5l0jns
+
+Kết quả đã được tải về, chuẩn hóa thư mục và kiểm tra. Để chạy lại XAI mà không huấn luyện, khôi phục `development_features.npy` và các checkpoint seed 42 của M1/M2/M3 từ Google Drive vào đúng cấu trúc `results/benchmark/` trước khi chạy. `feature_cache.json` là metadata thực nghiệm và được giữ trong gói; không dùng kết quả tái lập để ghi đè `results/benchmark/` hoặc `results/xai/`. Không có thao tác commit/push tự động trong repository này.

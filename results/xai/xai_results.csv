@@ -1,0 +1,21 @@
+image_id,true_label,M2_heat_max,M3_heat_max,M1_prediction,M1_correct,M2_prediction,M2_correct,M3_prediction,M3_correct
+img-a3ed22282fdf5eae,Black rot,0.9999881982803345,0.9999663829803467,Black rot,True,Black rot,True,Black rot,True
+img-775c3e7544a3ecb4,Black rot,0.9999957084655762,0.9999998807907104,Black rot,True,Black rot,True,Black rot,True
+img-3e0cf3218026a85e,Black rot,0.9999955892562866,0.9999826550483704,Healthy,False,Healthy,False,Black rot,True
+img-ceb884e084a3dd02,Black rot,0.999998927116394,0.99997878074646,Black rot,True,Black rot,True,Black rot,True
+img-0b2ec606aca621bb,Black rot,0.999987781047821,0.9996663928031921,Black rot,True,Black rot,True,Black rot,True
+img-f1178241bfc1d6e1,Esca,0.9999985098838806,0.9992837905883789,Esca,True,Esca,True,Esca,True
+img-d6eb8ad9a8a37406,Esca,0.999998927116394,0.9999954104423523,Esca,True,Esca,True,Esca,True
+img-f4e11e256dd98020,Esca,0.9999723434448242,0.9999774098396301,Esca,True,Esca,True,Esca,True
+img-7385b6fbf57d87a7,Esca,0.9999029636383057,0.9999184608459473,Esca,True,Esca,True,Esca,True
+img-c1a870de1cf37e3f,Esca,0.9999991059303284,0.9999541640281677,Esca,True,Esca,True,Esca,True
+img-1483d85d3124a9df,Healthy,0.9998206496238708,0.9996275901794434,Healthy,True,Healthy,True,Healthy,True
+img-1f5673c7f5ca8cc5,Healthy,0.9999279379844666,0.9999968409538269,Healthy,True,Healthy,True,Healthy,True
+img-eefca64a1800b28b,Healthy,0.9994746446609497,0.9967474341392517,Healthy,True,Healthy,True,Healthy,True
+img-435a0cf1291369ef,Healthy,0.9998193979263306,0.9993390440940857,Healthy,True,Healthy,True,Healthy,True
+img-b0072cbd1d4c70d6,Healthy,0.9999583959579468,0.9999995827674866,Healthy,True,Healthy,True,Healthy,True
+img-964c81159c98c44f,Leaf blight,0.6156131625175476,0.9999950528144836,Leaf blight,True,Leaf blight,True,Leaf blight,True
+img-d00984244ec97eaf,Leaf blight,0.9032086133956909,0.9999667406082153,Leaf blight,True,Leaf blight,True,Leaf blight,True
+img-e416231e6dbf60dd,Leaf blight,0.9927460551261902,0.9999272227287292,Leaf blight,True,Leaf blight,True,Leaf blight,True
+img-37573aac139d7d30,Leaf blight,0.9999799132347107,0.9999991059303284,Leaf blight,True,Leaf blight,True,Leaf blight,True
+img-b01fd2521939df4c,Leaf blight,0.9999943971633911,0.999991238117218,Leaf blight,True,Leaf blight,True,Leaf blight,True
