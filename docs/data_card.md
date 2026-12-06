@@ -1,21 +1,30 @@
-# Data Card
+# DATA CARD: TẬP DỮ LIỆU NHẬN DIỆN BỆNH LÁ NHO (PLANTVILLAGE SUBSET)
 
-## Dataset
+## 1. Thông tin tổng quan & Nguồn gốc
+- **Tên tập dữ liệu:** Grape Leaf Disease Subset (trích xuất từ `mohanty/PlantVillage`).
+- **Nguồn truy xuất:** Hugging Face Hub (`https://huggingface.co/datasets/mohanty/PlantVillage`), cấu hình `color`, mã phiên bản khóa cứng (revision): `9e97599868962bd0079b8db4b7f1efa9185fa1e7`.
+- **Tài liệu khoa học gốc:** Hughes & Salathé (2015), *arXiv:1511.08060*; Mohanty et al. (2016), *Frontiers in Plant Science*.
+- **Giấy phép sử dụng:** `CC BY-SA 3.0` (theo hồ sơ công bố tại kho nguồn Hugging Face).
+- **Mục đích sử dụng trong đề tài:** Đánh giá thực nghiệm có đối chứng hiệu năng phân loại, khả năng diễn giải (XAI) và chi phí tính toán giữa học máy truyền thống (`SVM-RBF`) và mạng nơ-ron tích chập (`Custom CNN`, `MobileNetV2`).
 
-Nguồn là [mohanty/PlantVillage](https://huggingface.co/datasets/mohanty/PlantVillage), configuration `color`, revision `9e97599868962bd0079b8db4b7f1efa9185fa1e7`. Giấy phép công bố: CC BY-SA 3.0. Snapshot cục bộ được ghi nhận 4.062 ảnh thuộc bốn lớp: Black rot 1.180, Esca 1.383, Healthy 423 và Leaf blight 1.076.
+## 2. Quy mô, Cấu trúc & Phân phối lớp
+- **Định dạng ảnh:** Ảnh màu RGB, kích thước gốc `256 × 256` pixel; được chuẩn hóa kích thước bằng nội suy song tuyến (`bilinear`) về `128 × 128` pixel trước khi đưa vào mô hình, **không áp dụng tăng cường dữ liệu (Data Augmentation)**.
+- **Tổng số mẫu hợp lệ sau kiểm tra chất lượng (QC):** **4.062 ảnh** (4.062 mã băm `SHA-256` duy nhất, không có ảnh lỗi giải mã hoặc xung đột nhãn).
+- **Phân phối dữ liệu theo từng tập (Protocol v1.1):**
 
-## Tiền xử lý và grouping
+| Mã nhãn | Tên lớp bệnh | Tổng số ảnh | Tỷ lệ (%) | Tập Development (80,01%) | Tập Test khóa (19,99%) | Tập con XAI khóa |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: |
+| **0** | **Black rot** | 1.180 | 29,05% | 936 | 244 | 40 |
+| **1** | **Esca (Black Measles)** | 1.383 | 34,05% | 1.115 | 268 | 40 |
+| **2** | **Leaf blight** | 1.076 | 26,49% | 860 | 216 | 40 |
+| **3** | **Healthy** | 423 | 10,41% | 339 | 84 | 40 |
+| **Tổng** | **4 lớp lá nho** | **4.062** | **100,0%** | **3.250** | **812** | **160** |
 
-Ảnh được kiểm tra khả năng giải mã, kích thước và image ID. Mỗi ảnh có SHA-256; pHash 64-bit dùng để phát hiện gần trùng. Union-Find gom các ảnh có leaf_id hợp lệ, SHA-256 trùng tuyệt đối, hoặc pHash cùng nhãn với Hamming không quá 4. Ứng viên Hamming 5–6 và xung đột khác nhãn được giữ trong log/contact sheet để duyệt, không tự xóa. leaf_id dạng fallback không được xem là metadata lá gốc.
+## 3. Quy trình kiểm soát chất lượng & Chống rò rỉ dữ liệu
+- **Phát hiện trùng lặp & Gom nhóm lá:** Kết hợp định danh `leaf_id` từ metadata nguồn với mã băm `SHA-256` và băm cảm nhận `pHash 64-bit` (khoảng cách Hamming ≤ 6). Trong 57 cặp ứng viên gần trùng: 4 cặp cùng nhãn (Hamming ≤ 4) được tự động gom nhóm, 4 cặp gom sau rà soát trực quan, 24 cặp tách riêng và 25 cặp xử lý xung đột. Toàn bộ 4.062 ảnh được gom thành **1.326 nhóm lá độc lập**.
+- **Chiến lược chia tập:** Sử dụng `StratifiedGroupKFold` (`random_state=42`) chia nguyên vẹn theo `group_id` thành 3.250 ảnh Development (1.061 nhóm) và 812 ảnh Test độc lập (265 nhóm). Giao tập `image_id`, `group_id` và `SHA-256` giữa Development và Test bằng rỗng. Tập Test được khóa cứng cho đến khi hoàn tất 87 lượt huấn luyện trên Development.
 
-## Chia dữ liệu
-
-Holdout Test khóa gồm 812 ảnh và 265 nhóm; Development gồm 3.250 ảnh. Holdout dùng StratifiedGroupKFold 5-fold với shuffle và random_state 42, chọn fold đầu tiên. Development CV dùng 5 fold với seed 42, 123 và 2026. XAI sử dụng 20 ảnh Test, 5 ảnh/lớp. Không augmentation.
-
-## Leakage control
-
-Đã kiểm tra overlap giữa Test và Development theo image_id, group_id và SHA-256; các manifest khớp cả `checksums.sha256` và `results/benchmark/environment.json`. Mỗi fold CV của ba seed 42, 123 và 2026 không có giao nhóm train/validation.
-
-## Hạn chế và thiên lệch
-
-PlantVillage là dữ liệu ảnh lá được thu thập trong điều kiện tương đối kiểm soát. Nền, ánh sáng, góc chụp, giống cây và cách gán nhãn có thể tạo bias. Hiệu năng trên bộ này không bảo đảm khi triển khai ở vườn nho thực địa, nơi có che khuất, nền phức tạp, bệnh đồng thời và chất lượng ảnh không đồng đều. Kết quả chỉ hỗ trợ nghiên cứu, không thay thế chuyên gia.
+## 4. Giới hạn dữ liệu & Lưu ý đạo đức
+- **Điều kiện thu thập phòng thí nghiệm:** Ảnh được chụp trên nền xám/tím đồng nhất dưới ánh sáng kiểm soát; không đại diện trực tiếp cho điều kiện thực địa tại vườn nho (nền phức tạp, lá chồng chéo, biến thiên ánh sáng tự nhiên).
+- **Khuyết thiếu metadata lớp Healthy:** Toàn bộ 423 ảnh thuộc lớp `Healthy` thiếu trường `leaf_id` xác minh từ nguồn gốc nên được kiểm soát thông qua `pHash` và giữ dưới dạng đơn vị độc lập; do đó chỉ giảm thiểu tối đa chứ không tuyên bố loại bỏ tuyệt đối nguy cơ ảnh cùng lá ở lớp này.
+- **Hạn chế nhãn:** Bộ dữ liệu chỉ có nhãn phân loại cấp độ toàn ảnh, không có mặt nạ phân đoạn vùng tổn thương (`lesion segmentation mask`) hay thông tin giai đoạn tiến triển bệnh.
